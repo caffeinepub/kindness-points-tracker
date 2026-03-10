@@ -1,0 +1,164 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Pastel Dreamland palette */
+    --background: 0.97 0.01 320;
+    --foreground: 0.25 0.04 310;
+
+    --card: 0.99 0.005 300;
+    --card-foreground: 0.25 0.04 310;
+
+    --popover: 0.99 0.005 300;
+    --popover-foreground: 0.25 0.04 310;
+
+    /* Lavender primary */
+    --primary: 0.7 0.14 300;
+    --primary-foreground: 0.99 0.005 300;
+
+    /* Peach secondary */
+    --secondary: 0.9 0.07 55;
+    --secondary-foreground: 0.3 0.06 50;
+
+    /* Soft rose accent */
+    --accent: 0.82 0.12 5;
+    --accent-foreground: 0.99 0.005 300;
+
+    --muted: 0.93 0.03 310;
+    --muted-foreground: 0.55 0.05 310;
+
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.99 0.005 300;
+
+    --border: 0.9 0.05 310;
+    --input: 0.9 0.05 310;
+    --ring: 0.7 0.14 300;
+
+    --radius: 1rem;
+
+    /* Chart colors */
+    --chart-1: 0.7 0.14 300;
+    --chart-2: 0.82 0.12 5;
+    --chart-3: 0.85 0.11 55;
+    --chart-4: 0.78 0.13 350;
+    --chart-5: 0.72 0.15 280;
+
+    /* Sidebar */
+    --sidebar: 0.95 0.03 310;
+    --sidebar-foreground: 0.25 0.04 310;
+    --sidebar-primary: 0.7 0.14 300;
+    --sidebar-primary-foreground: 0.99 0.005 300;
+    --sidebar-accent: 0.9 0.07 55;
+    --sidebar-accent-foreground: 0.3 0.06 50;
+    --sidebar-border: 0.9 0.05 310;
+    --sidebar-ring: 0.7 0.14 300;
+
+    /* Custom pastel vars */
+    --lavender: 0.87 0.09 300;
+    --peach: 0.92 0.08 55;
+    --pink: 0.88 0.1 350;
+    --rose: 0.78 0.14 10;
+    --mint: 0.9 0.08 170;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image: radial-gradient(
+        circle at 20% 20%,
+        oklch(0.93 0.05 300 / 0.4) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 80%,
+        oklch(0.94 0.05 50 / 0.3) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 60% 30%,
+        oklch(0.92 0.06 350 / 0.25) 0%,
+        transparent 40%
+      );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .pastel-card {
+    @apply bg-card rounded-3xl shadow-soft border border-border/50;
+  }
+
+  .pastel-lavender {
+    background: oklch(var(--lavender) / 0.25);
+    border-color: oklch(var(--lavender) / 0.4);
+  }
+
+  .pastel-peach {
+    background: oklch(var(--peach) / 0.3);
+    border-color: oklch(var(--peach) / 0.5);
+  }
+
+  .pastel-pink {
+    background: oklch(var(--pink) / 0.25);
+    border-color: oklch(var(--pink) / 0.4);
+  }
+
+  .pastel-rose {
+    background: oklch(var(--rose) / 0.2);
+    border-color: oklch(var(--rose) / 0.35);
+  }
+
+  .gradient-header {
+    background: linear-gradient(
+      135deg,
+      oklch(0.87 0.09 300 / 0.5) 0%,
+      oklch(0.88 0.1 350 / 0.4) 50%,
+      oklch(0.92 0.08 55 / 0.4) 100%
+    );
+  }
+
+  .star-glow {
+    filter: drop-shadow(0 0 6px oklch(0.82 0.15 55));
+  }
+
+  .float-deco {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.15;
+    font-size: 2rem;
+    z-index: 0;
+    animation: floatDeco 8s ease-in-out infinite;
+  }
+
+  @keyframes floatDeco {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(8deg);
+    }
+  }
+}
